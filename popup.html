@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Controller</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="theme-dark">
+  <div class="popup-container">
+    <!-- Header: Switch, Spacious Logo, Title, Refresh, Theme -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo-box">
+          <img src="assets/logo.svg" alt="Logo" class="logo-icon">
+        </div>
+        <span class="app-title">Video Controller</span>
+      </div>
+      <div class="header-right">
+        <label class="show-speed-toggle" title="Show Advanced Speed Controls">
+          <span class="show-speed-label">Show Speed</span>
+          <input type="checkbox" id="toggle-show-speed">
+          <span class="slider-round"></span>
+        </label>
+        <button id="btn-refresh" class="icon-btn" title="Refresh">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+        </button>
+        <button id="btn-theme" class="icon-btn" title="Toggle Theme">
+          <svg id="theme-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="speed-feature">
+    <!-- Card 1: Playback Rate -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4v8z"/></svg>
+          </div>
+          <span class="card-title">Playback Rate</span>
+        </div>
+      </div>
+
+      <div class="slider-control-row">
+        <button class="step-btn" id="btn-slider-minus" title="Decrease by 0.01x">−</button>
+        <div class="slider-center-col">
+          <div class="speed-bubble" id="slider-bubble">1.25x</div>
+          <div class="range-slider-wrapper">
+            <input type="range" id="rate-slider" min="0.10" max="12.00" step="0.01" value="1.25">
+          </div>
+        </div>
+        <button class="step-btn" id="btn-slider-plus" title="Increase by 0.01x">+</button>
+      </div>
+
+      <div class="range-labels">
+        <span>0.10x</span>
+        <span>3.00x</span>
+        <span>8.50x</span>
+        <span>12.00x</span>
+      </div>
+      <div class="helper-text">Increase or decrease the speed by 0.01x.</div>
+    </section>
+
+    <!-- Card 2: Current Playback Speed -->
+    <section class="card">
+      <div class="current-speed-header">
+        <div class="card-title-wrap">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          </div>
+          <span class="card-title">Current Playback Speed</span>
+        </div>
+        <div class="current-speed-val" id="text-current-speed">1.25x</div>
+      </div>
+
+      <div class="playback-actions">
+        <button class="pill-btn" id="btn-sub-point1">− 0.10x</button>
+        <!-- Center Button: Apply Speed -->
+        <button class="apply-speed-btn" id="btn-apply-speed" title="Apply Speed to Video">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        </button>
+        <button class="pill-btn" id="btn-add-point1">+ 0.10x</button>
+      </div>
+
+      <button class="reset-full-btn" id="btn-reset">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Reset to 1x</span>
+      </button>
+    </section>
+
+    </div>
+
+    <!-- Card 3: Favourite Speeds -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <span class="star-icon">★</span>
+          <span class="card-title">Favourite Speeds</span>
+        </div>
+        <div class="current-speed-val" id="text-current-speed-display">1.25x</div>
+        <button class="btn-add-fav" id="btn-add-fav">+ Add speed</button>
+      </div>
+
+      <div class="favorites-grid" id="fav-list"></div>
+
+      <button class="reset-full-btn favourites-reset-btn" id="btn-reset-favorites">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Reset to 1x</span>
+      </button>
+    </section>
+
+    <!-- Bottom Button -->
+    <button class="open-controller-btn" id="btn-open-controller">
+      <span>Open Controller</span>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

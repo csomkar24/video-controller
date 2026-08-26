@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="blueGrad" x1="50" y1="50" x2="380" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <mask id="cutoutMask">
+      <path d="M90 74C90 48 120 32 142 46L390 216C410 230 410 262 390 276L142 446C120 460 90 444 90 418V74Z" fill="white" />
+      <circle cx="218" cy="246" r="54" fill="black" />
+    </mask>
+  </defs>
+
+  <path d="M90 74C90 48 120 32 142 46L390 216C410 230 410 262 390 276L142 446C120 460 90 444 90 418V74Z" 
+        fill="url(#blueGrad)" 
+        mask="url(#cutoutMask)" />
+
+  <path d="M418 186C436 218 436 264 418 296" 
+        stroke="#3b82f6" 
+        stroke-width="24" 
+        stroke-linecap="round" />
+
+  <path d="M458 152C488 204 488 280 458 332" 
+        stroke="#3b82f6" 
+        stroke-width="26" 
+        stroke-linecap="round" />
+</svg>
