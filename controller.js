@@ -278,6 +278,10 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
       sendTargetMessage({ action: 'SEEK', offset: 5 });
+    } else if (e.key === ' ' || e.code === 'Space') {
+      if (e.repeat) return;
+      e.preventDefault();
+      sendTargetMessage({ action: 'TOGGLE_PLAY' });
     }
   });
 
